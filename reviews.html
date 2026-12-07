@@ -4,126 +4,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Theatre reviews from Jack Howard Theatre, covering musicals, plays and live performance.">
+    <meta name="description" content="Read independent theatre reviews from Jack Howard Theatre.">
     <title>Theatre Reviews | Jack Howard Theatre</title>
     <link rel="stylesheet" href="static/style.css">
+
+    <style>
+        .gallery-heading {
+            text-align: center;
+            padding: 55px 20px 15px;
+        }
+
+        .review-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 5% 60px;
+        }
+
+        .review-tile {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            background: #fff;
+            border: 1px solid #e6dfd5;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .review-tile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        .review-tile img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: #eee8df;
+        }
+
+        .review-info {
+            padding: 16px;
+        }
+
+        .review-info h3 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .review-info p {
+            margin: 4px 0;
+            font-size: 0.85rem;
+        }
+
+        .review-rating {
+            color: #a17b35;
+            font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .review-gallery {
+                gap: 14px;
+                padding: 25px 12px 40px;
+            }
+
+            .review-info {
+                padding: 10px;
+            }
+
+            .review-info h3 {
+                font-size: 0.9rem;
+            }
+
+            .review-info p {
+                font-size: 0.72rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
-    <div class="header-inner">
-        <div>
-            <h1 class="logo">JACK HOWARD <span>THEATRE</span></h1>
-            <p>THEATRE. STORIES. OPINIONS.</p>
-        </div>
-        <nav>
-            <a href="index.html">HOME</a>
-            <a href="reviews.html">REVIEWS</a>
-            <a href="index.html#news">NEWS</a>
-            <a href="index.html#interviews">INTERVIEWS</a>
-            <a href="index.html#gallery">GALLERY</a>
-            <a href="about.html">ABOUT</a>
-        </nav>
-    </div>
+    <h1>JACK HOWARD THEATRE</h1>
+    <p>THEATRE. STORIES. OPINIONS.</p>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="reviews.html">REVIEWS</a>
+        <a href="index.html#news">NEWS</a>
+        <a href="index.html#interviews">INTERVIEWS</a>
+        <a href="index.html#gallery">GALLERY</a>
+        <a href="about.html">ABOUT</a>
+    </nav>
 </header>
 
 <main>
 
-    <section class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">THE CRITICS' CORNER</p>
-            <h1>Theatre Reviews</h1>
-            <div class="gold-line"></div>
-            <p>Honest opinions, memorable performances and everything worth talking about in theatre.</p>
-        </div>
-    </section>
-
-    <section>
-        <div class="section-heading">
-            <p class="category">INDEPENDENT THEATRE JOURNALISM</p>
-            <h2>Our Reviews</h2>
-            <p>Exploring productions, performances and the magic of live theatre.</p>
-        </div>
-
-        <div class="featured">
-            <div class="featured-image">
-                THEATRE<br>REVIEW
-            </div>
-            <div class="featured-content">
-                <p class="category">FEATURED REVIEW</p>
-                <h2>Discover our latest theatre reviews</h2>
-                <p>
-                    From spectacular musicals to intimate plays,
-                    explore our thoughts on productions from across
-                    the theatre world.
-                </p>
-                <a href="#archive" class="button">BROWSE THE ARCHIVE</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="archive">
-        <div class="section-heading">
-            <p class="category">THE REVIEW ARCHIVE</p>
-            <h2>All Reviews</h2>
-            <p>Browse our coverage of live performance.</p>
-        </div>
-
-        <div class="reviews-grid">
-
-            <article class="review-card">
-                <div class="review-image">MUSICAL THEATRE</div>
-                <div class="review-content">
-                    <p class="category">MUSICAL</p>
-                    <h3>Production reviews</h3>
-                    <p>Discover our coverage of musicals and the performances that bring them to life.</p>
-                    <p><strong>Rating:</strong> To be announced</p>
-                    <a href="#contact" class="read-more">REVIEW DETAILS →</a>
-                </div>
-            </article>
-
-            <article class="review-card">
-                <div class="review-image">ON STAGE</div>
-                <div class="review-content">
-                    <p class="category">DRAMA & PLAYS</p>
-                    <h3>Plays and performances</h3>
-                    <p>Our thoughts on dramatic productions, storytelling and outstanding acting.</p>
-                    <p><strong>Rating:</strong> To be announced</p>
-                    <a href="#contact" class="read-more">REVIEW DETAILS →</a>
-                </div>
-            </article>
-
-            <article class="review-card">
-                <div class="review-image">LIVE THEATRE</div>
-                <div class="review-content">
-                    <p class="category">LIVE ENTERTAINMENT</p>
-                    <h3>Special performances</h3>
-                    <p>Concerts, touring productions and other exciting live entertainment.</p>
-                    <p><strong>Rating:</strong> To be announced</p>
-                    <a href="#contact" class="read-more">REVIEW DETAILS →</a>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <section class="about-section" id="contact">
-        <p class="category">OUR APPROACH</p>
-        <h2>Every production deserves a story.</h2>
+    <section class="gallery-heading">
+        <p class="eyebrow">THE CRITICS' CORNER</p>
+        <h2>THEATRE REVIEWS</h2>
         <p>
-            Our reviews explore performances, direction, staging,
-            music, design and the overall experience of a production.
+            Honest opinions, memorable performances and
+            productions worth talking about.
         </p>
-        <p>
-            All opinions are independent and reflect the reviewer's
-            own experience of the performance.
-        </p>
+    </section>
+
+    <section class="review-gallery">
+
+        <a class="review-tile" href="sweeney-todd-review.html">
+            <img src="images/sweeney-todd.jpg" alt="Sweeney Todd stage production">
+            <div class="review-info">
+                <h3>SWEENEY TODD</h3>
+                <p>31 October 2026</p>
+                <p class="review-rating">10/10</p>
+            </div>
+        </a>
+
+        <a class="review-tile" href="mean-girls-review.html">
+            <img src="images/mean-girls.jpg" alt="Mean Girls stage production">
+            <div class="review-info">
+                <h3>MEAN GIRLS</h3>
+                <p>23 August 2026</p>
+                <p class="review-rating">5/5</p>
+            </div>
+        </a>
+
+        <a class="review-tile" href="annie-review.html">
+            <img src="images/annie.jpg" alt="Annie stage production">
+            <div class="review-info">
+                <h3>ANNIE</h3>
+                <p>29 July 2026</p>
+                <p class="review-rating">4/5</p>
+            </div>
+        </a>
+
+        <a class="review-tile" href="miss-saigon-review.html">
+            <img src="images/miss-saigon.jpg" alt="Miss Saigon stage production">
+            <div class="review-info">
+                <h3>MISS SAIGON</h3>
+                <p>5 July 2026</p>
+                <p class="review-rating">5/5</p>
+            </div>
+        </a>
+
+        <a class="review-tile" href="mamma-mia-review.html">
+            <img src="images/mamma-mia.jpg" alt="Mamma Mia stage production">
+            <div class="review-info">
+                <h3>MAMMA MIA!</h3>
+                <p>2 May 2026</p>
+                <p class="review-rating">5/5</p>
+            </div>
+        </a>
+
+        <a class="review-tile" href="elf-review.html">
+            <img src="images/elf.jpg" alt="Elf the Musical stage production">
+            <div class="review-info">
+                <h3>ELF THE MUSICAL</h3>
+                <p>14 December 2025</p>
+                <p class="review-rating">4/5</p>
+            </div>
+        </a>
+
+        <a class="review-tile" href="wicked-wizard-of-oz-review.html">
+            <img src="images/wicked-wizard-of-oz.jpg" alt="Wicked Wizard of Oz stage production">
+            <div class="review-info">
+                <h3>WICKED WIZARD OF OZ</h3>
+                <p>2 November 2025</p>
+                <p class="review-rating">3/5</p>
+            </div>
+        </a>
+
     </section>
 
 </main>
 
 <footer>
-    <p><span>JACK HOWARD THEATRE</span></p>
+    <p>JACK HOWARD THEATRE</p>
     <p>Independent theatre journalism.</p>
     <p>© 2026 Jack Howard Theatre. All rights reserved.</p>
 </footer>
