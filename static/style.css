@@ -320,3 +320,12 @@ footer span {
     padding: 45px 6%;
   }
 }
+
+/* Subtle image hover effect */
+.review-card img {
+    transition: transform 0.3s ease;
+}
+
+.review-card:hover img {
+    transform: scale(1.04);
+}
