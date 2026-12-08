@@ -329,3 +329,47 @@ footer span {
 .review-card:hover img {
     transform: scale(1.04);
 }
+
+.home-calendar {
+    text-align: center;
+    background: #f5eee5;
+    padding: 45px 20px;
+    margin: 45px auto;
+    border-radius: 8px;
+    max-width: 1000px;
+}
+
+.home-calendar .section-label {
+    color: #a77b36;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.home-calendar h2 {
+    color: #681d32;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.home-calendar p {
+    color: #666;
+    margin-bottom: 22px;
+}
+
+.calendar-button {
+    display: inline-block;
+    background: #681d32;
+    color: white;
+    padding: 13px 22px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.2s ease;
+}
+
+.calendar-button:hover {
+    background: #a77b36;
+    transform: translateY(-2px);
+}
