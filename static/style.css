@@ -393,3 +393,23 @@ footer span {
     margin: 0 auto;
     border-radius: 4px;
 }
+
+/* FULL PUBLICATION LOGO */
+.about-logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 35px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.about-logo img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+}
