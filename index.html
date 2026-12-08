@@ -7,6 +7,87 @@
     <meta name="description" content="Jack Howard Theatre — independent theatre reviews, news, interviews and stories from the world of live performance.">
     <title>Jack Howard Theatre | Theatre. Stories. Opinions.</title>
     <link rel="stylesheet" href="static/style.css">
+
+    <style>
+    .calendar-rotator {
+        max-width: 1000px;
+        margin: 25px auto 0;
+        min-height: 155px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .calendar-slide {
+        width: 100%;
+        padding: 25px 15px;
+        animation: slideFade 0.7s ease;
+    }
+
+    .calendar-slide .slide-label {
+        color: #a77b36;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .calendar-slide h3 {
+        color: #681d32;
+        font-size: 25px;
+        margin: 12px 0 6px;
+    }
+
+    .calendar-slide p {
+        color: #666;
+        margin: 5px 0;
+    }
+
+    .calendar-slide .slide-date {
+        font-weight: bold;
+        color: #681d32;
+    }
+
+    .calendar-progress {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 12px 0 5px;
+    }
+
+    .calendar-progress span {
+        width: 8px;
+        height: 8px;
+        background: #d8c8b9;
+        border-radius: 50%;
+        transition: background 0.3s ease;
+    }
+
+    .calendar-progress span.active {
+        background: #681d32;
+    }
+
+    @keyframes slideFade {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media(max-width:600px) {
+        .calendar-rotator {
+            min-height: 165px;
+        }
+
+        .calendar-slide h3 {
+            font-size: 21px;
+        }
+    }
+    </style>
 </head>
 <body>
 
@@ -22,6 +103,7 @@
             <a href="#news">NEWS</a>
             <a href="#interviews">INTERVIEWS</a>
             <a href="#gallery">GALLERY</a>
+            <a href="calendar.html">CALENDAR</a>
             <a href="about.html">ABOUT</a>
             <a href="#contact">CONTACT</a>
         </nav>
@@ -41,17 +123,28 @@
         </div>
     </section>
 
-<section class="home-calendar">
-    <span class="section-label">DATES. DIARIES. DEADLINES.</span>
-    <h2>What's Coming Up?</h2>
-    <p>
-        Keep up with upcoming theatre trips, auditions,
-        performances and ticket on-sales.
-    </p>
-    <a href="calendar.html" class="calendar-button">
-        EXPLORE THE THEATRE CALENDAR →
-    </a>
-</section>
+    <!-- THEATRE CALENDAR -->
+    <section class="home-calendar">
+        <span class="section-label">DATES. DIARIES. DEADLINES.</span>
+        <h2>What's Coming Up?</h2>
+
+        <div class="calendar-rotator" aria-live="polite">
+            <div class="calendar-slide" id="calendar-slide">
+                <span class="slide-label">COMING UP</span>
+                <h3>Loading events...</h3>
+            </div>
+        </div>
+
+        <div class="calendar-progress" aria-hidden="true">
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <a href="calendar.html" class="calendar-button">
+            EXPLORE THE THEATRE CALENDAR →
+        </a>
+    </section>
 
     <!-- INTRODUCTION -->
     <section class="about-section">
@@ -198,6 +291,173 @@
     <p>Independent theatre journalism.</p>
     <p>© 2026 Jack Howard Theatre. All rights reserved.</p>
 </footer>
+
+<script>
+const calendarEvents = [
+    {
+        date: "2026-12-09",
+        title: "Menier Chocolate Factory",
+        time: "Ticket release",
+        type: "Ticket on-sale"
+    },
+    {
+        date: "2026-12-13",
+        title: "Adriana Mater",
+        time: "Ticket release",
+        type: "Ticket on-sale"
+    },
+    {
+        date: "2026-12-30",
+        title: "Burlesque",
+        time: "Performance",
+        type: "Personal event"
+    },
+    {
+        date: "2027-01-03",
+        title: "Avenue Q",
+        time: "Ticket release",
+        type: "Ticket on-sale"
+    },
+    {
+        date: "2027-01-16",
+        title: "Purpose",
+        time: "Ticket release",
+        type: "Ticket on-sale"
+    },
+    {
+        date: "2027-01-25",
+        title: "London trip",
+        time: "Day one",
+        type: "Theatre trip"
+    },
+    {
+        date: "2027-01-26",
+        title: "London trip",
+        time: "Day two",
+        type: "Theatre trip"
+    },
+    {
+        date: "2027-02-01",
+        title: "Pendleton audition",
+        time: "Audition day",
+        type: "Audition"
+    },
+    {
+        date: "2027-02-09",
+        title: "Southbank Centre Spring/Summer",
+        time: "Members' priority booking · 10am",
+        type: "Ticket on-sale"
+    },
+    {
+        date: "2027-02-16",
+        title: "Southbank Centre Spring/Summer",
+        time: "General sale · 10am",
+        type: "Ticket on-sale"
+    }
+];
+
+const slide = document.getElementById("calendar-slide");
+const indicators = document.querySelectorAll(".calendar-progress span");
+
+let currentSlide = 0;
+let nextEvents = [];
+
+function getUpcomingEvents() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return calendarEvents
+        .filter(event => {
+            const eventDate = new Date(event.date + "T12:00:00");
+            return eventDate >= today;
+        })
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(0, 2);
+}
+
+function formatEventDate(dateString) {
+    return new Date(dateString + "T12:00:00").toLocaleDateString(
+        "en-GB",
+        {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }
+    );
+}
+
+function getSlideContent(index) {
+    if (index === 0) {
+        return {
+            label: "EVERY WEEK",
+            title: "Dance class",
+            date: "Every Wednesday · 7:15pm–8:15pm",
+            description: "Your weekly dance class."
+        };
+    }
+
+    const event = nextEvents[index - 1];
+
+    if (!event) {
+        return {
+            label: "COMING UP",
+            title: "More events coming soon",
+            date: "Check back for updates",
+            description: "Visit the full theatre calendar."
+        };
+    }
+
+    return {
+        label: event.type,
+        title: event.title,
+        date: formatEventDate(event.date),
+        description: event.time
+    };
+}
+
+function showSlide(index) {
+    const content = getSlideContent(index);
+
+    slide.innerHTML = `
+        <span class="slide-label"></span>
+        <h3></h3>
+        <p class="slide-date"></p>
+        <p class="slide-description"></p>
+    `;
+
+    slide.querySelector(".slide-label").textContent = content.label;
+    slide.querySelector("h3").textContent = content.title;
+    slide.querySelector(".slide-date").textContent = content.date;
+    slide.querySelector(".slide-description").textContent = content.description;
+
+    indicators.forEach((indicator, i) => {
+        indicator.classList.toggle("active", i === index);
+    });
+}
+
+function refreshEvents() {
+    nextEvents = getUpcomingEvents();
+}
+
+function rotateSlides() {
+    showSlide(currentSlide);
+
+    currentSlide = (currentSlide + 1) % 3;
+}
+
+refreshEvents();
+rotateSlides();
+
+setInterval(rotateSlides, 10000);
+
+// Refresh upcoming dates when the page is revisited.
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        refreshEvents();
+    }
+});
+</script>
 
 </body>
 </html>
