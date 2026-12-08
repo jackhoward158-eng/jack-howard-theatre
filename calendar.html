@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack's Theatre Calendar | Jack Howard Theatre</title>
+<link rel="stylesheet" href="static/style.css">
+
+<style>
+.calendar-page {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 18px;
+}
+.calendar-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+.calendar-heading span {
+    color: #a77b36;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.calendar-heading h2 {
+    color: #681d32;
+    font-size: clamp(32px, 6vw, 48px);
+    margin: 10px 0;
+}
+.calendar-heading p {
+    color: #777;
+}
+.calendar-panel {
+    background: white;
+    border: 1px solid #e8dfd5;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 35px;
+}
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+.calendar-controls h3 {
+    color: #681d32;
+    margin: 0;
+    text-align: center;
+}
+.calendar-controls button {
+    background: #681d32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+.day-name {
+    text-align: center;
+    font-weight: bold;
+    color: #a77b36;
+    padding: 8px 0;
+    font-size: 12px;
+}
+.calendar-day {
+    min-height: 78px;
+    padding: 7px;
+    border: 1px solid #eee5dc;
+    border-radius: 6px;
+    font-size: 13px;
+}
+.calendar-day.today {
+    border: 2px solid #681d32;
+    background: #f8f0f0;
+}
+.calendar-day.empty {
+    border: none;
+}
+.event-dot {
+    display: block;
+    margin-top: 5px;
+    padding: 4px;
+    border-radius: 4px;
+    font-size: 10px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.performance { background: #e5f1e7; color: #286239; }
+.class-event { background: #e5edf8; color: #28558b; }
+.audition { background: #eee5f8; color: #69418a; }
+.theatre-event { background: #f8edda; color: #855d19; }
+.onsale { background: #f3e5f0; color: #783c70; }
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+.legend span {
+    padding: 6px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+.upcoming h3 {
+    color: #681d32;
+    margin-bottom: 18px;
+}
+.upcoming-item {
+    border-left: 4px solid #a77b36;
+    padding: 15px 18px;
+    margin-bottom: 13px;
+    background: #faf7f2;
+    border-radius: 4px;
+}
+.upcoming-item h4 {
+    color: #681d32;
+    margin: 0 0 5px;
+}
+.upcoming-item p {
+    color: #666;
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+.upcoming-item a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #681d32;
+    font-size: 13px;
+    font-weight: bold;
+}
+.on-sale-info {
+    background: #f5eee5;
+    padding: 22px;
+    border-radius: 8px;
+    margin-top: 35px;
+    line-height: 1.7;
+}
+.on-sale-info h3 {
+    color: #681d32;
+    margin-top: 0;
+}
+.on-sale-info a {
+    color: #681d32;
+}
+@media(max-width:600px) {
+    .calendar-panel { padding: 10px; }
+    .calendar-grid { gap: 3px; }
+    .calendar-day {
+        min-height: 62px;
+        padding: 4px;
+        font-size: 12px;
+    }
+    .event-dot { font-size: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JACK HOWARD THEATRE</h1>
+    <p>THEATRE. STORIES. OPINIONS.</p>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="reviews.html">REVIEWS</a>
+        <a href="calendar.html">CALENDAR</a>
+        <a href="about.html">ABOUT</a>
+    </nav>
+</header>
+
+<main class="calendar-page">
+
+    <section class="calendar-heading">
+        <span>DATES. DIARIES. DEADLINES.</span>
+        <h2>Jack's Theatre Calendar</h2>
+        <p>
+            Performances, auditions, dance classes,
+            theatre trips and ticket on-sales.
+        </p>
+    </section>
+
+    <section class="calendar-panel">
+
+        <div class="calendar-controls">
+            <button id="previous" aria-label="Previous month">←</button>
+            <h3 id="month-title"></h3>
+            <button id="next" aria-label="Next month">→</button>
+        </div>
+
+        <div class="calendar-grid" id="calendar-grid"></div>
+
+        <div class="legend">
+            <span class="performance">Performances</span>
+            <span class="class-event">Classes</span>
+            <span class="audition">Auditions</span>
+            <span class="theatre-event">Theatre trips</span>
+            <span class="onsale">Ticket on-sales</span>
+        </div>
+
+    </section>
+
+    <section class="upcoming">
+        <h3>Upcoming events</h3>
+        <div id="upcoming-list"></div>
+    </section>
+
+    <section class="on-sale-info">
+        <h3>Ticket on-sales</h3>
+        <p>
+            This calendar tracks announced ticket releases,
+            including priority booking, general sale and
+            selected theatre events.
+        </p>
+        <p>
+            Release times are included when published.
+            If a venue has not announced a time, it is marked
+            as TBC. Dates can change, so always check the
+            official ticket seller before booking.
+        </p>
+        <p>
+            Research checked: 8 December 2026.
+        </p>
+        <p>
+            <a href="https://whentickets.com/on-sale/" target="_blank" rel="noopener">
+                View the wider ticket on-sale calendar
+            </a>
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Jack Howard Theatre. All rights reserved.</p>
+</footer>
+
+<script>
+const grid = document.getElementById("calendar-grid");
+const title = document.getElementById("month-title");
+const upcomingList = document.getElementById("upcoming-list");
+
+let displayedDate = new Date();
+displayedDate.setDate(1);
+
+const events = [
+
+    // PERSONAL EVENTS
+
+    {
+        date: "2026-12-30",
+        title: "Burlesque",
+        time: "Time to be confirmed",
+        type: "performance"
+    },
+    {
+        date: "2027-01-25",
+        title: "London trip",
+        time: "Day one",
+        type: "theatre-event"
+    },
+    {
+        date: "2027-01-26",
+        title: "London trip",
+        time: "Day two",
+        type: "theatre-event"
+    },
+    {
+        date: "2027-02-01",
+        title: "Pendleton audition",
+        time: "Audition day",
+        type: "audition"
+    },
+
+    // DECEMBER 2026 ON-SALES
+
+    {
+        date: "2026-12-09",
+        title: "Menier Chocolate Factory",
+        time: "6:00am · General sale",
+        type: "onsale",
+        detail: "Tickets for the upcoming programme.",
+        url: "https://www.menierchocolatefactory.com/whats-on/"
+    },
+    {
+        date: "2026-12-11",
+        title: "Royal Court Backstage Tour",
+        time: "Time TBC · Ticket release",
+        type: "onsale",
+        detail: "Backstage tour ticket release.",
+        url: "https://whentickets.com/on-sale/"
+    },
+    {
+        date: "2026-12-13",
+        title: "Adriana Mater",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "London Coliseum.",
+        url: "https://whentickets.com/on-sale/adriana-mater/"
+    },
+
+    // JANUARY 2027 ON-SALES
+
+    {
+        date: "2027-01-03",
+        title: "Avenue Q",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Shaftesbury Theatre.",
+        url: "https://whentickets.com/on-sale/avenue-q/"
+    },
+    {
+        date: "2027-01-16",
+        title: "Purpose",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Royal Court Theatre.",
+        url: "https://whentickets.com/on-sale/purpose/"
+    },
+    {
+        date: "2027-01-29",
+        title: "Monument",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Cardiff release.",
+        url: "https://whentickets.com/on-sale/monument-cardiff/"
+    },
+
+    // FEBRUARY 2027 ON-SALES
+
+    {
+        date: "2027-02-09",
+        title: "Southbank Centre Spring/Summer",
+        time: "10:00am · Members' priority booking",
+        type: "onsale",
+        detail: "Priority booking window.",
+        url: "https://whentickets.com/on-sale/southbank-centre-springsummer-2027/"
+    },
+    {
+        date: "2027-02-02",
+        title: "John Proctor Is the Villain",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Royal Court Theatre listing.",
+        url: "https://whentickets.com/on-sale/john-proctor-is-the-villain-west-end/"
+    },
+    {
+        date: "2027-02-14",
+        title: "Man to Man",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Berliner Ensemble production.",
+        url: "https://whentickets.com/on-sale/man-to-man-berliner-ensemble/"
+    },
+    {
+        date: "2027-02-16",
+        title: "Southbank Centre Spring/Summer",
+        time: "10:00am · General sale",
+        type: "onsale",
+        detail: "Public ticket release.",
+        url: "https://whentickets.com/on-sale/southbank-centre-springsummer-2027/"
+    },
+    {
+        date: "2027-02-18",
+        title: "We're Gonna Kill Billy",
+        time: "Time TBC · Members' priority booking",
+        type: "onsale",
+        detail: "Royal Court Theatre priority release.",
+        url: "https://whentickets.com/on-sale/were-gonna-kill-billy/"
+    },
+    {
+        date: "2027-02-21",
+        title: "Man to Man",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "New York production.",
+        url: "https://whentickets.com/on-sale/man-to-man-new-york/"
+    },
+
+    // MARCH 2027 ON-SALES
+
+    {
+        date: "2027-03-13",
+        title: "Expendable",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Nottingham release.",
+        url: "https://whentickets.com/on-sale/expendable-nottingham/"
+    },
+    {
+        date: "2027-03-19",
+        title: "The Apology",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Royal Court Theatre.",
+        url: "https://whentickets.com/on-sale/the-apology/"
+    },
+
+    // APRIL 2027 ON-SALES
+
+    {
+        date: "2027-04-22",
+        title: "War Face",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Royal Court Theatre.",
+        url: "https://whentickets.com/on-sale/war-face/"
+    },
+
+    // MAY 2027 ON-SALES
+
+    {
+        date: "2027-05-14",
+        title: "The Briar Patch",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "Royal Court Theatre.",
+        url: "https://whentickets.com/on-sale/the-briar-patch/"
+    },
+    {
+        date: "2027-05-16",
+        title: "The Lion King",
+        time: "Time TBC · General sale",
+        type: "onsale",
+        detail: "The Lyceum Theatre.",
+        url: "https://whentickets.com/on-sale/disneys-the-lion-king/"
+    },
+
+    // JUNE 2027 ON-SALES
+
+    {
+        date: "2027-06-04",
+        title: "Working Men",
+        time: "Time TBC · Members' priority booking",
+        type: "onsale",
+        detail: "Royal Court Theatre priority release.",
+        url: "https://whentickets.com/on-sale/working-men/"
+    }
+];
+
+function makeDateKey(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+
+function getEvents(start, end) {
+    const results = events.filter(event => {
+        const date = new Date(event.date + "T12:00:00");
+        return date >= start && date <= end;
+    });
+
+    // Weekly Wednesday dance classes from 9 December 2026
+    const firstDance = new Date(2026, 11, 9);
+    const cursor = new Date(start);
+
+    while (cursor <= end) {
+        if (cursor >= firstDance && cursor.getDay() === 3) {
+            results.push({
+                date: makeDateKey(cursor),
+                title: "Dance class",
+                time: "7:15pm–8:15pm",
+                type: "class-event"
+            });
+        }
+        cursor.setDate(cursor.getDate() + 1);
+    }
+
+    return results;
+}
+
+function renderCalendar() {
+    grid.innerHTML = "";
+
+    const year = displayedDate.getFullYear();
+    const month = displayedDate.getMonth();
+
+    title.textContent = displayedDate.toLocaleDateString(
+        "en-GB",
+        { month: "long", year: "numeric" }
+    );
+
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(day => {
+        const heading = document.createElement("div");
+        heading.className = "day-name";
+        heading.textContent = day;
+        grid.appendChild(heading);
+    });
+
+    const firstDay = new Date(year, month, 1);
+    const offset = (firstDay.getDay() + 6) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < offset; i++) {
+        const blank = document.createElement("div");
+        blank.className = "calendar-day empty";
+        grid.appendChild(blank);
+    }
+
+    const today = makeDateKey(new Date());
+
+    const monthEvents = getEvents(
+        new Date(year, month, 1),
+        new Date(year, month + 1, 0)
+    );
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const key = makeDateKey(date);
+
+        const cell = document.createElement("div");
+        cell.className = "calendar-day";
+
+        if (key === today) cell.classList.add("today");
+
+        const number = document.createElement("strong");
+        number.textContent = day;
+        cell.appendChild(number);
+
+        monthEvents
+            .filter(event => event.date === key)
+            .forEach(event => {
+                const item = document.createElement("span");
+                item.className = "event-dot " + event.type;
+                item.textContent = event.title;
+                cell.appendChild(item);
+            });
+
+        grid.appendChild(cell);
+    }
+
+    renderUpcoming();
+}
+
+function renderUpcoming() {
+    upcomingList.innerHTML = "";
+
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    const end = new Date(today);
+    end.setDate(end.getDate() + 400);
+
+    const upcoming = getEvents(today, end)
+        .sort((a,b) => {
+            return a.date.localeCompare(b.date);
+        });
+
+    if (!upcoming.length) {
+        upcomingList.textContent = "No upcoming events.";
+        return;
+    }
+
+    upcoming.forEach(event => {
+        const item = document.createElement("article");
+        item.className = "upcoming-item";
+
+        const heading = document.createElement("h4");
+        heading.textContent = event.title;
+
+        const detail = document.createElement("p");
+
+        const date = new Date(event.date + "T12:00:00");
+        const dateText = date.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        detail.textContent = dateText + " · " + event.time;
+
+        item.appendChild(heading);
+        item.appendChild(detail);
+
+        if (event.detail) {
+            const extra = document.createElement("p");
+            extra.textContent = event.detail;
+            item.appendChild(extra);
+        }
+
+        if (event.url) {
+            const link = document.createElement("a");
+            link.href = event.url;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = "View ticket information ↗";
+            item.appendChild(link);
+        }
+
+        upcomingList.appendChild(item);
+    });
+}
+
+document.getElementById("previous").addEventListener("click", () => {
+    displayedDate.setMonth(displayedDate.getMonth() - 1);
+    renderCalendar();
+});
+
+document.getElementById("next").addEventListener("click", () => {
+    displayedDate.setMonth(displayedDate.getMonth() + 1);
+    renderCalendar();
+});
+
+renderCalendar();
+</script>
+
+</body>
+</html>
