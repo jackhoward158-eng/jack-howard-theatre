@@ -2,88 +2,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Read independent theatre reviews from Jack Howard Theatre.">
-    <title>Theatre Reviews | Jack Howard Theatre</title>
-    <link rel="stylesheet" href="static/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews | Jack Howard Theatre</title>
+<link rel="stylesheet" href="static/style.css">
 
-    <style>
-        .gallery-heading {
-            text-align: center;
-            padding: 55px 20px 15px;
-        }
+<style>
+.reviews-page {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 22px;
+}
 
-        .review-gallery {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 28px;
-            max-width: 1200px;
-            margin: auto;
-            padding: 35px 5% 60px;
-        }
+.reviews-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
 
-        .review-tile {
-            display: block;
-            color: inherit;
-            text-decoration: none;
-            background: #fff;
-            border: 1px solid #e6dfd5;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+.reviews-heading h2 {
+    color: #681d32;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
 
-        .review-tile:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
-        }
+.reviews-heading p {
+    color: #777;
+}
 
-        .review-tile img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            background: #eee8df;
-        }
+.review-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
 
-        .review-info {
-            padding: 16px;
-        }
+.review-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 145px;
+    padding: 25px 15px;
+    text-align: center;
+    text-decoration: none;
+    background: #f5eee5;
+    border: 1px solid #d8c29b;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-        .review-info h3 {
-            margin: 0 0 8px;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
-        }
+.review-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+}
 
-        .review-info p {
-            margin: 4px 0;
-            font-size: 0.85rem;
-        }
+.review-info h3 {
+    color: #681d32;
+    font-size: 23px;
+    margin: 0 0 12px;
+}
 
-        .review-rating {
-            color: #a17b35;
-            font-weight: bold;
-        }
+.review-rating {
+    color: #a77b36;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
 
-        @media (max-width: 480px) {
-            .review-gallery {
-                gap: 14px;
-                padding: 25px 12px 40px;
-            }
+@media (max-width: 500px) {
+    .reviews-page {
+        padding: 0 13px;
+    }
 
-            .review-info {
-                padding: 10px;
-            }
+    .review-gallery {
+        gap: 12px;
+    }
 
-            .review-info h3 {
-                font-size: 0.9rem;
-            }
+    .review-tile {
+        min-height: 120px;
+        padding: 15px 8px;
+    }
 
-            .review-info p {
-                font-size: 0.72rem;
-            }
-        }
-    </style>
+    .review-info h3 {
+        font-size: 18px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -91,100 +92,83 @@
 <header>
     <h1>JACK HOWARD THEATRE</h1>
     <p>THEATRE. STORIES. OPINIONS.</p>
-
     <nav>
         <a href="index.html">HOME</a>
         <a href="reviews.html">REVIEWS</a>
-        <a href="index.html#news">NEWS</a>
-        <a href="index.html#interviews">INTERVIEWS</a>
-        <a href="index.html#gallery">GALLERY</a>
         <a href="about.html">ABOUT</a>
     </nav>
 </header>
 
-<main>
+<main class="reviews-page">
 
-    <section class="gallery-heading">
-        <p class="eyebrow">THE CRITICS' CORNER</p>
-        <h2>THEATRE REVIEWS</h2>
-        <p>
-            Honest opinions, memorable performances and
-            productions worth talking about.
-        </p>
-    </section>
+    <div class="reviews-heading">
+        <h2>The Reviews</h2>
+        <p>Honest opinions. Unforgettable performances. Theatre worth talking about.</p>
+    </div>
 
-    <section class="review-gallery">
+    <div class="review-gallery">
 
-        <a class="review-tile" href="sweeney-todd-review.html">
-            <img src="images/sweeney-todd.jpg" alt="Sweeney Todd stage production">
+        <a href="sweeney-todd-review.html" class="review-tile">
             <div class="review-info">
-                <h3>SWEENEY TODD</h3>
-                <p>31 October 2026</p>
-                <p class="review-rating">10/10</p>
+                <h3>Sweeney Todd</h3>
+                <div class="review-rating">★★★★★</div>
+                <p>10/10</p>
             </div>
         </a>
 
-        <a class="review-tile" href="mean-girls-review.html">
-            <img src="images/mean-girls.jpg" alt="Mean Girls stage production">
+        <a href="mean-girls-review.html" class="review-tile">
             <div class="review-info">
-                <h3>MEAN GIRLS</h3>
-                <p>23 August 2026</p>
-                <p class="review-rating">5/5</p>
+                <h3>Mean Girls</h3>
+                <div class="review-rating">★★★★★</div>
+                <p>5/5</p>
             </div>
         </a>
 
-        <a class="review-tile" href="annie-review.html">
-            <img src="images/annie.jpg" alt="Annie stage production">
+        <a href="annie-review.html" class="review-tile">
             <div class="review-info">
-                <h3>ANNIE</h3>
-                <p>29 July 2026</p>
-                <p class="review-rating">4/5</p>
+                <h3>Annie</h3>
+                <div class="review-rating">★★★★☆</div>
+                <p>4/5</p>
             </div>
         </a>
 
-        <a class="review-tile" href="miss-saigon-review.html">
-            <img src="images/miss-saigon.jpg" alt="Miss Saigon stage production">
+        <a href="miss-saigon-review.html" class="review-tile">
             <div class="review-info">
-                <h3>MISS SAIGON</h3>
-                <p>5 July 2026</p>
-                <p class="review-rating">5/5</p>
+                <h3>Miss Saigon</h3>
+                <div class="review-rating">★★★★★</div>
+                <p>5/5</p>
             </div>
         </a>
 
-        <a class="review-tile" href="mamma-mia-review.html">
-            <img src="images/mamma-mia.jpg" alt="Mamma Mia stage production">
+        <a href="mamma-mia-review.html" class="review-tile">
             <div class="review-info">
-                <h3>MAMMA MIA!</h3>
-                <p>2 May 2026</p>
-                <p class="review-rating">5/5</p>
+                <h3>Mamma Mia!</h3>
+                <div class="review-rating">★★★★★</div>
+                <p>5/5</p>
             </div>
         </a>
 
-        <a class="review-tile" href="elf-review.html">
-            <img src="images/elf.jpg" alt="Elf the Musical stage production">
+        <a href="elf-review.html" class="review-tile">
             <div class="review-info">
-                <h3>ELF THE MUSICAL</h3>
-                <p>14 December 2025</p>
-                <p class="review-rating">4/5</p>
+                <h3>Elf the Musical</h3>
+                <div class="review-rating">★★★★☆</div>
+                <p>4/5</p>
             </div>
         </a>
 
-        <a class="review-tile" href="wicked-wizard-of-oz-review.html">
-            <img src="images/wicked-wizard-of-oz.jpg" alt="Wicked Wizard of Oz stage production">
+        <a href="wicked-wizard-of-oz-review.html" class="review-tile">
             <div class="review-info">
-                <h3>WICKED WIZARD OF OZ</h3>
-                <p>2 November 2025</p>
-                <p class="review-rating">3/5</p>
+                <h3>Wicked Wizard of Oz</h3>
+                <div class="review-rating">★★★☆☆</div>
+                <p>3/5</p>
             </div>
         </a>
 
-    </section>
+    </div>
 
 </main>
 
 <footer>
-    <p>JACK HOWARD THEATRE</p>
-    <p>Independent theatre journalism.</p>
     <p>© 2026 Jack Howard Theatre. All rights reserved.</p>
 </footer>
 
