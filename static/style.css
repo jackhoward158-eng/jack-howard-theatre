@@ -416,3 +416,46 @@ footer span {
     object-fit: contain;
     margin: 0 auto;
 }
+/* Press page – show suggestion form */
+.suggestion-form {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #f8f3e9;
+    border: 1px solid #c5a46d;
+    border-radius: 8px;
+}
+
+.suggestion-form label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #4b1725;
+    font-weight: 600;
+}
+
+.suggestion-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #c5a46d;
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.suggestion-form button {
+    margin-top: 24px;
+    padding: 13px 25px;
+    background: #5b1e2b;
+    color: #fff;
+    border: 1px solid #c5a46d;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.suggestion-form button:hover {
+    background: #7a2b3c;
+}
