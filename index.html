@@ -5,91 +5,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Jack Howard Theatre — independent theatre reviews, news, interviews and stories from the world of live performance.">
+    <meta name="theme-color" content="#5b1e2b">
     <title>Jack Howard Theatre | Theatre. Stories. Opinions.</title>
     <link rel="icon" type="image/png" href="static/jacks-theatre-favicon.png">
     <link rel="stylesheet" href="static/style.css">
 
     <style>
-    .calendar-rotator {
-        max-width: 1000px;
-        margin: 25px auto 0;
-        min-height: 155px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .calendar-slide {
-        width: 100%;
-        padding: 25px 15px;
-        animation: slideFade 0.7s ease;
-    }
-
-    .calendar-slide .slide-label {
-        color: #a77b36;
-        font-size: 11px;
-        font-weight: bold;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-    }
-
-    .calendar-slide h3 {
-        color: #681d32;
-        font-size: 25px;
-        margin: 12px 0 6px;
-    }
-
-    .calendar-slide p {
-        color: #666;
-        margin: 5px 0;
-    }
-
-    .calendar-slide .slide-date {
-        font-weight: bold;
-        color: #681d32;
-    }
-
-    .calendar-progress {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin: 12px 0 5px;
-    }
-
-    .calendar-progress span {
-        width: 8px;
-        height: 8px;
-        background: #d8c8b9;
-        border-radius: 50%;
-        transition: background 0.3s ease;
-    }
-
-    .calendar-progress span.active {
-        background: #681d32;
-    }
-
-    @keyframes slideFade {
-        from {
-            opacity: 0;
-            transform: translateY(8px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @media(max-width:600px) {
         .calendar-rotator {
-            min-height: 165px;
+            max-width: 1000px;
+            margin: 25px auto 0;
+            min-height: 155px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-slide {
+            width: 100%;
+            padding: 25px 15px;
+            animation: slideFade 0.7s ease;
+        }
+
+        .calendar-slide .slide-label {
+            color: #a77b36;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .calendar-slide h3 {
-            font-size: 21px;
+            color: #681d32;
+            font-size: 25px;
+            margin: 12px 0 6px;
         }
-    }
+
+        .calendar-slide p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .calendar-slide .slide-date {
+            font-weight: bold;
+            color: #681d32;
+        }
+
+        .calendar-progress {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px 0 5px;
+        }
+
+        .calendar-progress span {
+            width: 8px;
+            height: 8px;
+            background: #d8c8b9;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .calendar-progress span.active {
+            background: #681d32;
+        }
+
+        .publication-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            max-width: 1050px;
+            margin: 30px auto 0;
+        }
+
+        .publication-link {
+            display: block;
+            padding: 25px;
+            background: #f8f3e9;
+            border: 1px solid #c5a46d;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .publication-link:hover {
+            transform: translateY(-4px);
+        }
+
+        .publication-link h3 {
+            color: #5b1e2b;
+            margin-top: 0;
+        }
+
+        .publication-link p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .publication-link span {
+            color: #7a2b3c;
+            font-weight: bold;
+        }
+
+        .home-footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 22px;
+            margin: 15px 0;
+        }
+
+        .home-footer-links a {
+            color: inherit;
+        }
+
+        @keyframes slideFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width:600px) {
+            .calendar-rotator {
+                min-height: 165px;
+            }
+
+            .calendar-slide h3 {
+                font-size: 21px;
+            }
+
+            .publication-link {
+                padding: 20px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .calendar-slide {
+                animation: none;
+            }
+
+            .publication-link {
+                transition: none;
+            }
+        }
     </style>
 </head>
+
 <body>
 
 <header>
@@ -98,13 +163,14 @@
             <h1 class="logo">JACK HOWARD <span>THEATRE</span></h1>
             <p>THEATRE. STORIES. OPINIONS.</p>
         </div>
-        <nav>
+
+        <nav aria-label="Main navigation">
             <a href="index.html">HOME</a>
             <a href="reviews.html">REVIEWS</a>
-            <a href="#news">NEWS</a>
-            <a href="#interviews">INTERVIEWS</a>
-            <a href="#gallery">GALLERY</a>
             <a href="calendar.html">CALENDAR</a>
+            <a href="press.html">PRESS & MEDIA</a>
+            <a href="newsletter.html">NEWSLETTER</a>
+            <a href="editorial-policy.html">EDITORIAL POLICY</a>
             <a href="about.html">ABOUT</a>
             <a href="#contact">CONTACT</a>
         </nav>
@@ -119,7 +185,10 @@
             <p class="eyebrow">INDEPENDENT THEATRE JOURNALISM</p>
             <h1>Behind every curtain,<br>there's a story.</h1>
             <div class="gold-line"></div>
-            <p>Reviews, theatre news, interviews and stories from the world of live performance.</p>
+            <p>
+                Reviews, theatre news, interviews and stories
+                from the world of live performance.
+            </p>
             <a class="button" href="reviews.html">EXPLORE REVIEWS</a>
         </div>
     </section>
@@ -151,11 +220,13 @@
     <section class="about-section">
         <p class="category">WELCOME TO JACK HOWARD THEATRE</p>
         <h2>More than just a night at the theatre.</h2>
+
         <p>
             From the West End to regional stages, Jack Howard Theatre
             celebrates the people, productions and creativity that make
             live performance special.
         </p>
+
         <p>
             Discover reviews, explore stories and get closer to the world
             behind the curtain.
@@ -176,7 +247,10 @@
                 <div class="review-content">
                     <p class="category">MUSICAL THEATRE</p>
                     <h3>Our latest production reviews</h3>
-                    <p>Discover our opinions, highlights and verdicts from live theatre.</p>
+                    <p>
+                        Discover our opinions, highlights and verdicts
+                        from live theatre.
+                    </p>
                     <a class="read-more" href="reviews.html">READ REVIEWS →</a>
                 </div>
             </article>
@@ -186,7 +260,10 @@
                 <div class="review-content">
                     <p class="category">PRODUCTIONS</p>
                     <h3>From stage to page</h3>
-                    <p>Explore the productions and performances making an impression.</p>
+                    <p>
+                        Explore the productions and performances
+                        making an impression.
+                    </p>
                     <a class="read-more" href="reviews.html">EXPLORE →</a>
                 </div>
             </article>
@@ -196,7 +273,10 @@
                 <div class="review-content">
                     <p class="category">OUR OPINIONS</p>
                     <h3>Every show has a story</h3>
-                    <p>Honest opinions and reflections on the magic of live performance.</p>
+                    <p>
+                        Honest opinions and reflections on the magic
+                        of live performance.
+                    </p>
                     <a class="read-more" href="reviews.html">FIND OUT MORE →</a>
                 </div>
             </article>
@@ -218,6 +298,12 @@
                 and stories from venues across the UK.
             </p>
         </div>
+
+        <p style="text-align:center;">
+            <a class="read-more" href="newsletter.html">
+                EXPLORE OUR 2026 THEATRE NEWSLETTER →
+            </a>
+        </p>
     </section>
 
     <!-- INTERVIEWS -->
@@ -234,6 +320,7 @@
                 Conversations with performers, creatives and theatre
                 professionals, alongside features exploring the industry.
             </p>
+            <p>Watch this space for future interviews and features.</p>
         </div>
     </section>
 
@@ -255,93 +342,132 @@
         </div>
     </section>
 
+    <!-- PUBLICATION FEATURES -->
+    <section id="publication">
+        <div class="section-heading">
+            <p class="category">EXPLORE THE PUBLICATION</p>
+            <h2>More from Jack Howard Theatre</h2>
+            <p>Discover the different sides of our publication.</p>
+        </div>
+
+        <div class="publication-links">
+
+            <a class="publication-link" href="press.html">
+                <h3>Press & Media</h3>
+                <p>
+                    Suggest a production for review or get in touch
+                    about press opportunities and coverage.
+                </p>
+                <span>VISIT PRESS & MEDIA →</span>
+            </a>
+
+            <a class="publication-link" href="newsletter.html">
+                <h3>The Theatre Newsletter</h3>
+                <p>
+                    Look back at the biggest theatre stories
+                    and announcements from 2026.
+                </p>
+                <span>READ THE NEWSLETTER →</span>
+            </a>
+
+            <a class="publication-link" href="editorial-policy.html">
+                <h3>Editorial Policy</h3>
+                <p>
+                    Find out how we approach reviews, ratings,
+                    transparency and corrections.
+                </p>
+                <span>READ OUR POLICY →</span>
+            </a>
+
+        </div>
+    </section>
+
     <!-- ABOUT -->
     <section id="about" class="about-section">
         <p class="category">MEET THE PUBLICATION</p>
         <h2>About Jack Howard Theatre</h2>
-        
+
         <p>
             An independent theatre publication sharing a passion
             for musical theatre, live performance and the creative
             industries.
         </p>
+
         <a class="read-more" href="about.html">MORE ABOUT US →</a>
     </section>
 
+    <!-- CONTACT -->
+    <section id="contact" class="about-section">
+        <p class="category">GET IN TOUCH</p>
+        <h2>Contact the publication</h2>
 
-<!-- CONTACT -->
-<section id="contact" class="about-section">
-    <p class="category">GET IN TOUCH</p>
-    <h2>Contact the publication</h2>
+        <p>
+            Have a production you'd like us to know about?
+            Interested in an interview or press opportunity?
+        </p>
 
-    <p>
-        Have a production you'd like us to know about?
-        Interested in an interview or press opportunity?
-    </p>
+        <p>
+            We welcome enquiries from theatre companies,
+            venues, press representatives and creatives.
+        </p>
 
-    <p>
-        We welcome enquiries from theatre companies,
-        venues, press representatives and creatives.
-    </p>
+        <p>
+            <strong>Press and general enquiries:</strong><br>
+            <a href="mailto:Jackhoward158@gmail.com">
+                Jackhoward158@gmail.com
+            </a>
+        </p>
 
-    <p>
-        <strong>Press and general enquiries:</strong><br>
-        <a href="mailto:Jackhoward158@gmail.com">
-            Jackhoward158@gmail.com
-        </a>
-    </p>
+        <p>
+            <strong>Follow us on Instagram:</strong><br>
+            <a href="https://www.instagram.com/jack.howard.theatre.reviews/"
+               target="_blank"
+               rel="noopener noreferrer">
+                @jack.howard.theatre.reviews
+            </a>
+        </p>
 
-    <p>
-        <strong>Follow us on Instagram:</strong><br>
-        <a href="https://www.instagram.com/jack.howard.theatre.reviews/"
-           target="_blank"
-           rel="noopener noreferrer">
-            @jack.howard.theatre.reviews
-        </a>
-    </p>
-</section>
-
-    
+        <p>
+            <a class="read-more" href="press.html">
+                SUGGEST A SHOW FOR REVIEW →
+            </a>
+        </p>
+    </section>
 
 </main>
 
 <footer>
     <p><span>JACK HOWARD THEATRE</span></p>
     <p>Independent theatre journalism.</p>
+
+    <div class="home-footer-links">
+        <a href="reviews.html">Reviews</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="press.html">Press & Media</a>
+        <a href="newsletter.html">Newsletter</a>
+        <a href="editorial-policy.html">Editorial Policy</a>
+        <a href="about.html">About</a>
+        <a href="mailto:Jackhoward158@gmail.com">Email</a>
+    </div>
+
+    <p>
+        <a href="https://www.instagram.com/jack.howard.theatre.reviews/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Instagram
+        </a>
+    </p>
+
     <p>© 2026 Jack Howard Theatre. All rights reserved.</p>
 </footer>
 
 <script>
 const calendarEvents = [
     {
-        date: "2026-12-09",
-        title: "Menier Chocolate Factory",
-        time: "Ticket release",
-        type: "Ticket on-sale"
-    },
-    {
-        date: "2026-12-13",
-        title: "Adriana Mater",
-        time: "Ticket release",
-        type: "Ticket on-sale"
-    },
-    {
         date: "2026-12-30",
         title: "Burlesque",
         time: "Performance",
         type: "Personal event"
-    },
-    {
-        date: "2027-01-03",
-        title: "Avenue Q",
-        time: "Ticket release",
-        type: "Ticket on-sale"
-    },
-    {
-        date: "2027-01-16",
-        title: "Purpose",
-        time: "Ticket release",
-        type: "Ticket on-sale"
     },
     {
         date: "2027-01-25",
@@ -360,18 +486,6 @@ const calendarEvents = [
         title: "Pendleton audition",
         time: "Audition day",
         type: "Audition"
-    },
-    {
-        date: "2027-02-09",
-        title: "Southbank Centre Spring/Summer",
-        time: "Members' priority booking · 10am",
-        type: "Ticket on-sale"
-    },
-    {
-        date: "2027-02-16",
-        title: "Southbank Centre Spring/Summer",
-        time: "General sale · 10am",
-        type: "Ticket on-sale"
     }
 ];
 
@@ -461,7 +575,6 @@ function refreshEvents() {
 
 function rotateSlides() {
     showSlide(currentSlide);
-
     currentSlide = (currentSlide + 1) % 3;
 }
 
@@ -470,7 +583,6 @@ rotateSlides();
 
 setInterval(rotateSlides, 10000);
 
-// Refresh upcoming dates when the page is revisited.
 document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
         refreshEvents();
