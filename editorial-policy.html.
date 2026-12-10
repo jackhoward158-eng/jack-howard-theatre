@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The editorial policy of Jack Howard Theatre.">
+    <title>Editorial Policy | Jack Howard Theatre</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="icon" type="image/png" href="static/jacks-theatre-favicon.png">
+</head>
+<body>
+
+<header class="site-header">
+    <h1>Jack Howard Theatre</h1>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="reviews.html">REVIEWS</a>
+        <a href="calendar.html">CALENDAR</a>
+        <a href="about.html">ABOUT</a>
+        <a href="index.html#contact">CONTACT</a>
+    </nav>
+</header>
+
+<main class="about-section">
+    <p class="category">OUR STANDARDS</p>
+    <h2>Editorial Policy</h2>
+
+    <p>
+        Jack Howard Theatre is an independent theatre
+        publication sharing reviews, opinions and stories
+        from the world of live performance.
+    </p>
+
+    <h3>Honest and independent reviews</h3>
+    <p>
+        Every review represents the genuine opinion of
+        its writer. Reviews are written to inform readers
+        and celebrate the creativity of live performance.
+    </p>
+
+    <h3>Our rating system</h3>
+    <p>
+        Productions are assessed using our own star
+        rating system. Ratings reflect the overall
+        experience and are not determined by production
+        companies, venues or publicists.
+    </p>
+
+    <h3>Fair and balanced coverage</h3>
+    <p>
+        We aim to recognise the strengths of each
+        production while offering constructive and
+        respectful criticism where appropriate.
+    </p>
+
+    <h3>Press tickets and invitations</h3>
+    <p>
+        Where complimentary tickets or other relevant
+        arrangements are accepted, these will be
+        disclosed where appropriate. Receiving an
+        invitation does not guarantee a positive review
+        or publication.
+    </p>
+
+    <h3>Accuracy and corrections</h3>
+    <p>
+        We aim to ensure that published information is
+        accurate. If a factual error is identified,
+        we will review it and make appropriate
+        corrections.
+    </p>
+
+    <h3>Editorial independence</h3>
+    <p>
+        Editorial opinions remain independent.
+        Advertising, invitations and promotional
+        opportunities do not determine our reviews.
+    </p>
+
+    <p>
+        For editorial enquiries, contact:
+        <a href="mailto:Jackhoward158@gmail.com">
+            Jackhoward158@gmail.com
+        </a>
+    </p>
+</main>
+
+<footer class="site-footer">
+    <p><strong>Jack Howard Theatre</strong></p>
+    <p>Theatre. Stories. Opinions.</p>
+    <p>&copy; 2026 Jack Howard Theatre. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
